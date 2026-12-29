@@ -29,9 +29,9 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.x{grid
 form>label{font-size:15px;font-weight:600}form>label input{display:block;width:100%;height:48px;margin-top:4px;padding:0 14px;border:2px solid transparent;border-radius:12px;background:#fff;color:#12303a;font:400 16px Poppins,system-ui,sans-serif}form>label input:focus{border-color:var(--sun);outline:0}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}fieldset span{display:flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid #ffffff73;border-radius:12px;font-size:15px;font-weight:500}fieldset input:checked+span{background:#fff;border-color:#fff;color:#12303a}fieldset input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.hp{position:absolute;left:-9999px}.n{font-size:13px;line-height:1.45;margin:0;max-width:none;color:#dcebee}.go{width:100%}.go:disabled{opacity:.6;cursor:wait}#out:empty{display:none}#out{margin:0;font-weight:600;max-width:none}#done h2{font-size:clamp(26px,3.4vw,38px)}#done p{font-size:18px}[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px}.n{font-size:13px;line-height:1.45;margin:0;max-width:none;color:#dcebee}.go{width:100%}.go:disabled{opacity:.6;cursor:wait}#out:empty{display:none}#out{margin:0;font-weight:600;max-width:none}#done h2{font-size:clamp(26px,3.4vw,38px)}#done p{font-size:18px}[hidden]{display:none!important}main.ok{grid-template-columns:minmax(0,620px);justify-content:center}
 footer{background:var(--deep);padding:2px 18px;text-align:center;font-size:14px}footer a{display:inline-block;padding:10px 12px}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);align-content:start}form{gap:11px}form>label input{height:46px}.in p{margin-top:.3em}fieldset span{padding:4px 12px}}</style>
+@media(max-width:820px){main,main.ok{grid-template-columns:minmax(0,1fr);align-content:start}form{gap:11px}form>label input{height:46px}.in p{margin-top:.3em}fieldset span{padding:4px 12px}}</style>
 <header><a href="../">MaMarokko</a><a href="../">Zurück zur Homepage</a></header>
 <main><div class="in"><h1>Melde dich unverbindlich an</h1><p>Es entstehen noch keine Kosten für dich.</p></div>
 <div><form id="fm" method="post" action="https://81d976a8.sibforms.com/serve/MUIFAPL9giaD-R-NKz675TbhdphXUU6iiGY-5LCluidOxMV4dTfm47adqQM_dUe1sRnFGw_ThaSE-y-bSwOXq8eqmgVVRYVFDCb0qGnfp0FK2ky5IIhHJEjH8vaumvkofF4R2JEhaLIOuvWHHg6FCxABwsSQdovqXTHQeYxqEOVVhzgbx8iQAYPGLScBpmyseKNIKTvlLlpFQ0O3kg==">
@@ -52,7 +52,7 @@ const $=i=>document.getElementById(i),f=$('fm'),b=$('go'),o=$('out');
 const t=$(location.hash.slice(1));if(t&&t.name==='WUNSCHTERMIN')t.checked=true;
 f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;b.textContent='Wird gesendet …';o.textContent='';
 try{const r=await fetch(f.action+'?isAjax=1',{method:'POST',body:new FormData(f)}),j=await r.json();if(j.success!==true)throw 0;
-f.hidden=true;$('done').hidden=false;$('done').focus()}
+f.hidden=document.querySelector('.in').hidden=true;document.querySelector('main').classList.add('ok');$('done').hidden=false;$('done').focus()}
 catch{o.innerHTML='Das hat leider nicht geklappt. Versuch es bitte noch einmal oder nutze das <a href="'+f.action+'" target="_blank" rel="noopener">Ersatzformular</a>.'}
 b.disabled=false;b.textContent='Unverbindlich anmelden'});
 }</script>
